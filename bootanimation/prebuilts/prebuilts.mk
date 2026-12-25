@@ -24,3 +24,10 @@ PRODUCT_COPY_FILES += \
     vendor/lineage/bootanimation/prebuilts/bootanimation_cm.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation_cm.zip \
     vendor/lineage/bootanimation/prebuilts/bootanimation_rr.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation_rr.zip \
     vendor/lineage/bootanimation/prebuilts/bootanimation_slim.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation_slim.zip
+
+# Tablets get a full screen version of the Google style, which is made for phones. A built-in
+# style is used instead of the one to download. Other devices still download theirs.
+ifeq ($(TARGET_IS_TABLET),true)
+PRODUCT_COPY_FILES += \
+    vendor/lineage/bootanimation/prebuilts/bootanimation_google_tablet.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation_google.zip
+endif
